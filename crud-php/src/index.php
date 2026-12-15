@@ -1,35 +1,38 @@
-
 <?php
+// Identificar el contenedor que atiende la petición
 $hostname = gethostname() ?: 'desconocido';
 
-// Identificar qué contenedor ha atendido la petición
+// Enviar la cabecera antes de generar cualquier HTML
 header('X-Node: ' . $hostname);
 
 $mensaje_conexion = '';
 
 try {
-    require_once 'config/DatabaseService.php';
+    require_once __DIR__ . '/config/DatabaseService.php';
 
     $databaseService = new DatabaseService();
     $connection = $databaseService->getConnection();
 
     if ($connection) {
-        $mensaje_conexion = "<div class='alert success'>
-            Conexión a la base de datos: ¡EXITOSA!
-        </div>";
+        $mensaje_conexion = "
+            <div class='alert success'>
+                Conexión a la base de datos: ¡EXITOSA!
+            </div>";
     }
 } catch (Exception $e) {
-    $mensaje_conexion = "<div class='alert error'>
-        Error de conexión con la base de datos.
-    </div>";
+    $mensaje_conexion = "
+        <div class='alert error'>
+            Error de conexión con la base de datos.
+        </div>";
 }
 ?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tienda ElectroLitrona - Inicio</title>
+    <title>Tienda ElectroLitrona</title>
 
     <style>
         body {
@@ -47,7 +50,7 @@ try {
             border-radius: 12px;
             max-width: 500px;
             margin: 40px auto;
-            box-shadow: 0 5px 15px rgba(0,0,0,.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
         }
 
         button {
@@ -84,7 +87,7 @@ try {
         }
 
         .hostname {
-            padding: 10px;
+            padding: 12px;
             background: #e0e7ff;
             border-radius: 6px;
             font-weight: bold;
@@ -94,10 +97,12 @@ try {
 
 <body>
     <div class="container">
+
         <h1>Tienda ElectroLitrona</h1>
 
         <p class="hostname">
-            Servidor activo: <?= htmlspecialchars($hostname, ENT_QUOTES, 'UTF-8') ?>
+            Servidor activo:
+            <?= htmlspecialchars($hostname, ENT_QUOTES, 'UTF-8') ?>
         </p>
 
         <?= $mensaje_conexion ?>
@@ -117,6 +122,7 @@ try {
         <button onclick="window.location.href='usuarios/eliminar.php'">
             Eliminar un cliente
         </button>
+
     </div>
 </body>
 </html>
