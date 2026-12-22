@@ -12,6 +12,7 @@ En la raíz del repositorio está este `README.md` y la carpeta `crud-php/`, que
 P1.2/
 ├── README.md
 └── crud-php/
+    ├── .env.example
     ├── .gitignore
     ├── Dockerfile
     ├── docker-compose.yaml
@@ -90,7 +91,7 @@ NGINX no está en la red `backend` y la base de datos no está en la red `fronte
    cd P1.2/crud-php
    ```
 
-2. Crear el archivo `.env` dentro de `crud-php/`. En el repositorio no hay `.env.example`, así que se crea desde cero con estas variables y valores propios:
+2. Copiar `crud-php/.env.example` a `crud-php/.env` y cambiar los valores por los propios:
 
    ```env
    DB_NAME=<nombre_de_la_base_de_datos>
