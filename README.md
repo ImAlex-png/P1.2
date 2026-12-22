@@ -91,7 +91,7 @@ NGINX no está en la red `backend` y la base de datos no está en la red `fronte
    cd P1.2/crud-php
    ```
 
-2. Copiar `crud-php/.env.example` a `crud-php/.env` y cambiar los valores por los propios:
+2. Copiar `.env.example` a `.env` y cambiar los valores por los propios:
 
    ```env
    DB_NAME=<nombre_de_la_base_de_datos>
