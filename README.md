@@ -155,10 +155,17 @@ Con `app1` parada, la web sigue respondiendo porque NGINX manda las peticiones a
 ### 4. Usuario de cada contenedor
 
 ```bash
-docker compose exec nginx whoami
-docker compose exec app1 whoami
-docker compose exec app2 whoami
-docker compose exec db whoami
+#!/bin/bash
+
+for servicio in nginx app1 app2 db; do
+  echo "===== $servicio ====="
+
+  if [ "$servicio" = "nginx" ]; then
+    docker compose exec -T "$servicio" sh -c 'ps -o user,comm | grep nginx | head -n 1'
+  else
+    docker compose exec -T "$servicio" ps -o user,pid,comm -p 1
+  fi
+done
 ```
 
 Con esto se comprueba con qué usuario trabaja cada uno de los cuatro servicios.
